@@ -100,12 +100,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .site-header.is-scrolled { background: rgba(21, 24, 30, 0.88); border-bottom-color: var(--line); }
 
 .nav { display: flex; align-items: center; justify-content: space-between; height: 100%; }
-.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ivory); font: 700 18px/1 var(--font-display); letter-spacing: -0.01em; }
+.brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; white-space: nowrap; color: var(--ivory); font: 700 18px/1 var(--font-display); letter-spacing: -0.01em; }
 .brand:hover { text-decoration: none; }
 .brand img { border-radius: 7px; }
 
 .nav-links { display: flex; align-items: center; gap: 30px; }
-.nav-links a:not(.btn) { color: var(--muted); font-size: 15px; font-weight: 500; transition: color .2s; }
+.nav-links a:not(.btn) { color: var(--muted); font-size: 15px; font-weight: 500; white-space: nowrap; transition: color .2s; }
 .nav-links a:not(.btn):hover { color: var(--ivory); text-decoration: none; }
 
 .nav-toggle { display: none; width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; position: relative; }
@@ -120,7 +120,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bar::before { transform: translateY(7px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bar::after { transform: translateY(-7px) rotate(-45deg); }
 
-@media (max-width: 860px) {
+/* Six section links plus Download need about 910 px; collapse to the menu below 960 px. */
+@media (max-width: 960px) {
   .nav-toggle { display: block; }
   .nav-links {
     position: absolute; top: var(--header-h); left: 0; right: 0;
@@ -159,8 +160,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; font-weight: 500; margin-bottom: 22px; }
 .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--amber-soft); color: var(--amber-hi); font: 500 13px/1.5 var(--font-mono); box-shadow: inset 0 0 0 1px rgba(233, 154, 50, .3); }
+.pill-quiet { background: rgba(251, 243, 228, .06); color: var(--ivory); box-shadow: inset 0 0 0 1px var(--line-strong); }
 
-.hero h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.02; font-weight: 700; letter-spacing: -0.035em; }
+.hero h1 { font-size: clamp(38px, 5.2vw, 62px); line-height: 1.02; font-weight: 700; letter-spacing: -0.035em; }
 .accent { color: var(--amber); }
 .lead { margin-top: 24px; font-size: clamp(17px, 1.6vw, 19px); color: var(--text); max-width: 34em; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
@@ -247,6 +249,26 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
 }
 .feature-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.feature p code, .feature h3 + p code { color: var(--amber-hi); }
+
+/* Approach: three principles, then the before/after contrast and the practice chips. */
+.principles { margin-bottom: 72px; }
+.practices { margin-top: 0; }
+.practice-list { display: flex; flex-wrap: wrap; gap: 10px; }
+.practice-list li {
+  display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px;
+  border-radius: 999px; background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text); font-size: 14.5px; transition: box-shadow .2s ease;
+}
+.practice-list li::before { content: ""; width: 7px; height: 7px; flex-shrink: 0; background: var(--amber); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.practice-list li:hover { box-shadow: inset 0 0 0 1px rgba(233, 154, 50, .35); }
+
+/* Features: the first three cards (brand, UX/UI, design reviews) carry an amber wash. */
+.feature-highlight { background: linear-gradient(160deg, rgba(233, 154, 50, .12), rgba(233, 154, 50, .02) 65%), var(--bg); }
+.feature-highlight:hover { background: linear-gradient(160deg, rgba(233, 154, 50, .16), rgba(233, 154, 50, .04) 65%), #191c23; }
+
+/* Runtime: guarantees sit between the layers and the skill lists. */
+.guarantees { margin-top: 64px; }
 
 /* ---------- Lifecycle ---------- */
 
@@ -337,6 +359,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .control-list li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 18px; border-radius: 10px; background: rgba(0, 0, 0, .18); font-size: 15.5px; }
 .control-list li::before { content: ""; flex-shrink: 0; width: 18px; height: 18px; margin-top: 3px; background: var(--amber); clip-path: polygon(14% 52%, 0 66%, 38% 100%, 100% 22%, 86% 8%, 38% 70%); }
 
+/* ---------- Open source ---------- */
+
+.oss { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
+@media (max-width: 900px) { .oss { grid-template-columns: 1fr; gap: 40px; } }
+.oss-copy h2 { font-size: clamp(32px, 4.2vw, 50px); line-height: 1.08; font-weight: 700; }
+.oss-list { display: grid; gap: 12px; }
+.oss-list li { display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; border-radius: var(--radius); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); }
+.oss-list li:first-child { background: linear-gradient(160deg, rgba(233, 154, 50, .14), rgba(233, 154, 50, .03) 65%); box-shadow: inset 0 0 0 1px rgba(233, 154, 50, .28); }
+.oss-list strong { color: var(--ivory); font: 600 18px/1.3 var(--font-display); }
+.oss-list span { color: var(--muted); font-size: 15.5px; }
+
 /* ---------- Install (paper) ---------- */
 
 .section-paper { background: var(--paper); color: var(--ink); color-scheme: light; }
@@ -392,13 +425,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .footer-inner .brand { font-size: 16px; }
 .footer-inner .brand img { border-radius: 6px; }
 .footer-inner p { flex: 1; min-width: 220px; }
-.footer-links { display: flex; gap: 24px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 12px 24px; }
 .footer-links a { color: var(--muted); }
 .footer-links a:hover { color: var(--ivory); }
 .syscake-credit { display: flex; align-items: center; gap: 16px; font-size: 12.5px; color: var(--muted); }
 .syscake-credit:hover { color: var(--ivory); }
 .syscake-credit img { width: 108px; height: auto; }
 .footer-inner .copyright { flex: 0 0 100%; margin: 4px 0 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); text-align: center; }
+.footer-inner .copyright a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.footer-inner .copyright a:hover { color: var(--ivory); }
 
 /* ---------- Scroll reveal ---------- */
 

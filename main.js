@@ -6,8 +6,16 @@
 // data-release-link / data-release-version is kept in sync with these values;
 // the static HTML carries the same defaults as a no-JS fallback.
 const RELEASE = {
-  version: "0.6.0",
+  version: "0.7.0",
   url: "https://github.com/SysCake/swe-foundry-site/releases/latest",
+};
+
+// REPOSITORY_URL placeholder: set both URLs once the public source repository
+// exists. While they stay "#", the static href="#" placeholders in index.html
+// (each marked with a REPOSITORY_URL or LICENSE_URL comment) are left as they are.
+const SOURCE = {
+  repository: "#",
+  license: "#",
 };
 
 
@@ -16,6 +24,12 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
 function applyRelease() {
   document.querySelectorAll("[data-release-link]").forEach((a) => { a.href = RELEASE.url; });
   document.querySelectorAll("[data-release-version]").forEach((el) => { el.textContent = RELEASE.version; });
+  if (SOURCE.repository !== "#") {
+    document.querySelectorAll("[data-repo-link]").forEach((a) => { a.href = SOURCE.repository; });
+  }
+  if (SOURCE.license !== "#") {
+    document.querySelectorAll("[data-license-link]").forEach((a) => { a.href = SOURCE.license; });
+  }
 }
 
 function setupHeader() {
@@ -125,7 +139,7 @@ function setupSession() {
 
 function setupReveal() {
   const targets = document.querySelectorAll(
-    ".section-head, .contrast, .feature, .lifecycle, .entry, .layer, .skill-grid li, .control, .step, .cta-inner"
+    ".section-head, .contrast, .feature, .lifecycle, .entry, .layer, .skill-grid li, .practice-list li, .oss-list li, .control, .step, .cta-inner"
   );
   if (reducedMotion || !("IntersectionObserver" in window)) return;
 
