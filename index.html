@@ -51,7 +51,7 @@
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="pill">v<span data-release-version>0.8.1</span></span><span class="pill pill-quiet">Open source · Apache 2.0</span> Plugin for Claude Code, Codex &amp; Agent Plugins hosts</p>
+          <p class="eyebrow"><span class="pill">v<span data-release-version>0.9.0</span></span><span class="pill pill-quiet">Open source · Apache 2.0</span> Plugin for Claude Code, Codex &amp; Agent Plugins hosts</p>
           <h1>Decades of software engineering, <span class="accent">built into your agent.</span></h1>
           <p class="lead">SWE Foundry is a minimal, opinionated plugin that takes new and existing projects from a first idea to a production-ready product, and handles everything in between. It does not try to make your agent smarter. It gives it structure: requirements, architecture, test-first delivery, independent review and releases, the way experienced engineering teams already work. A built-in runtime checks what has to be exact.</p>
           <div class="hero-actions">
@@ -134,7 +134,7 @@
           <article class="feature">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17l6-6-6-6M12 19h8"/></svg></div>
             <h3>Partly deterministic</h3>
-            <p>Judgment stays with the agent; rules that must hold are checked by code. <code>foundry.py</code> validates every state change, plans the checks a change needs and verifies delivery, and a guard hook stops unauthorized merges and force-pushes.</p>
+            <p>Judgment stays with the agent; rules that must hold are checked by code. The <code>foundry</code> command validates every state change, plans the checks a change needs and verifies delivery, and a guard hook stops unauthorized merges and force-pushes.</p>
           </article>
         </div>
 
@@ -154,7 +154,7 @@
               <li>Each phase loads the practice it needs, and commands check the result.</li>
               <li>Briefs, decisions, plans and evidence are versioned in your repository.</li>
               <li>Design documents change <em>before</em> behavior does.</li>
-              <li>“Done” is a recorded delivery stage, backed by CI, a published review and <code>deliver-check</code>.</li>
+              <li>“Done” is a recorded delivery stage, backed by CI, a published review and <code>checks deliver</code>.</li>
             </ul>
           </div>
         </div>
@@ -236,7 +236,7 @@
             <div>
               <p class="skill-name">foundry-implement</p>
               <h3>Selected work, delivered test-first</h3>
-              <p>Pick the issues to build. Foundry re-reads their plan against the current code and lands a failing <code>test(&lt;ISSUE&gt;)</code> commit before the implementation. The strongest model coordinates; a medium-tier worker takes a whole planned unit. Related stories can ship together as one delivery group, and disjoint items can run in parallel worktrees. Delivery is a pull request on a typed branch, checked by <code>deliver-check</code>.</p>
+              <p>Pick the issues to build. Foundry re-reads their plan against the current code and lands a failing <code>test(&lt;ISSUE&gt;)</code> commit before the implementation. The strongest model coordinates; a medium-tier worker takes a whole planned unit. Related stories can ship together as one delivery group, and disjoint items can run in parallel worktrees. Delivery is a pull request on a typed branch, checked by <code>checks deliver</code>.</p>
               <ul class="outputs"><li>Verifiable red commit</li><li>Targeted checks</li><li>Pull request</li><li>Criterion coverage</li></ul>
             </div>
             <blockquote class="prompt"><span>Try</span>“Implement STORY-001 now.”</blockquote>
@@ -299,7 +299,7 @@
           <article class="feature feature-highlight">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM8 20h8M12 16v4M8 9h3m-3 3h6"/></svg></div>
             <h3>UX/UI design</h3>
-            <p>For products with an interface: user flows, a UX specification with web, mobile and desktop checklists, screens as standalone HTML mockups with their empty, loading and error states, and DTCG design tokens with light and dark values. <code>foundry.py tokens</code> generates the CSS and checks WCAG 2.2 contrast; stories cite screens as visual acceptance. Figma, Penpot and Excalidraw are optional.</p>
+            <p>For products with an interface: user flows, a UX specification with web, mobile and desktop checklists, screens as standalone HTML mockups with their empty, loading and error states, and DTCG design tokens with light and dark values. <code>foundry render tokens</code> generates the CSS and checks WCAG 2.2 contrast; stories cite screens as visual acceptance. Figma, Penpot and Excalidraw are optional.</p>
           </article>
           <article class="feature feature-highlight">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.3-4.3M8.5 11h5M11 8.5v5"/></svg></div>
@@ -319,22 +319,22 @@
           <article class="feature">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h9M17 16l2 2 3-4"/></svg></div>
             <h3>A clear findings policy</h3>
-            <p>Findings are graded P0 to P3 and classed as blocking or deferrable, and <code>review-publish</code> refuses a review that breaks the rules. Choose <code>fix</code>, <code>fix_all</code> or <code>stop</code>. Minor fixes need no new round, a pull request gets at most two full rounds, and critical findings always come back to you.</p>
+            <p>Findings are graded P0 to P3 and classed as blocking or deferrable, and <code>review publish</code> refuses a review that breaks the rules. Choose <code>fix</code>, <code>fix_all</code> or <code>stop</code>. Minor fixes need no new round, a pull request gets at most two full rounds, and critical findings always come back to you.</p>
           </article>
           <article class="feature">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M5 9l7-5 7 5M7 14h10"/></svg></div>
             <h3>Delta reviews</h3>
-            <p>When a reviewed branch changes only by merging the integration branch, <code>delta-check</code> proves from Git that its own diff is unchanged, and a short delta review stands in for a full re-review.</p>
+            <p>When a reviewed branch changes only by merging the integration branch, <code>checks delta</code> proves from Git that its own diff is unchanged, and a short delta review stands in for a full re-review.</p>
           </article>
           <article class="feature">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4v16M19 4v16M5 8h14M5 16h14"/></svg></div>
             <h3>Parallel delivery</h3>
-            <p>Disjoint items run in separate worktrees under one coordinator, with an overlap flag, a merge order that minimizes re-reviews and <code>worktrees --status</code> showing each branch’s pull request, review, CI and next action. Issue IDs never collide across worktrees of one clone.</p>
+            <p>Disjoint items run in separate worktrees under one coordinator, with an overlap flag, a merge order that minimizes re-reviews and <code>project worktrees --delivery</code> showing each branch’s pull request, review, CI and next action. Issue IDs never collide across worktrees of one clone.</p>
           </article>
           <article class="feature">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l2 2 4-4M4 4h16v16H4z"/></svg></div>
             <h3>Conformance for adopted projects</h3>
-            <p>When Foundry takes over an existing repository, <code>conformance</code> compares it with Foundry’s defaults rule by rule, keeps your recorded overrides, and turns the gaps into a short adaptation plan. A drift report compares code with the PRD, architecture and ADRs on demand.</p>
+            <p>When Foundry takes over an existing repository, <code>checks conformance</code> compares it with Foundry’s defaults rule by rule, keeps your recorded overrides, and turns the gaps into a short adaptation plan. A drift report compares code with the PRD, architecture and ADRs on demand.</p>
           </article>
         </div>
       </div>
@@ -359,7 +359,7 @@
           <div class="layer">
             <span class="layer-num">2</span>
             <h3>Deterministic runtime</h3>
-            <p><code>foundry.py</code>: self-validating state writes, backlog commands, check plans, <code>deliver-check</code>, <code>delta-check</code>, <code>review-publish</code>, design tokens, conformance, tracker sync and the release kit. Python 3.11+, nothing to install.</p>
+            <p><code>foundry</code>: <code>group verb</code> commands that answer in one JSON envelope, self-validating state writes through <code>apply</code>, check plans, <code>checks deliver</code>, <code>checks delta</code>, <code>review publish</code>, design tokens, conformance, tracker sync and the release kit. Python 3.11+, found by the launcher; nothing to install.</p>
           </div>
           <div class="layer-arrow" aria-hidden="true"></div>
           <div class="layer layer-repo">
@@ -372,7 +372,7 @@
         <div class="features guarantees">
           <article class="feature">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
-            <h3><code>deliver-check</code></h3>
+            <h3><code>checks deliver</code></h3>
             <p>Before handoff and merge, one command lists what the pull request still lacks: branch and base, CI on the head, a published review covering the rubric, review rounds, validation, issue status, the red commit, commit attribution, English prose, documentation and data-model impact, broken document links, lockfiles, spike scope and version consistency.</p>
           </article>
           <article class="feature">
@@ -383,22 +383,22 @@
           <article class="feature">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7M17 15l2 2 3-4"/></svg></div>
             <h3>Checked state, plain Git</h3>
-            <p>Every state change is one revision-checked write that validates the result and lands as an immutable per-record event file. Parallel branches merge under ordinary Git, <code>reconcile</code> settles an issue file both branches changed, and <code>events verify</code> checks the whole chain.</p>
+            <p>Every state change is one head-checked write that validates the result and lands as an immutable per-record event file. Parallel branches merge under ordinary Git, <code>state reconcile</code> settles an issue file both branches changed, and <code>state events verify</code> checks the whole chain.</p>
           </article>
           <article class="feature">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg></div>
-            <h3><code>review-publish</code></h3>
+            <h3><code>review publish</code></h3>
             <p>The final review is published on the pull request with a marker bound to the reviewed head and its review type and round. Unclassified findings, deferrals without a destination and favorable verdicts with blocking findings are refused.</p>
           </article>
           <article class="feature">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3ZM9.5 9.5l5 5m0-5-5 5"/></svg></div>
             <h3>Host hooks</h3>
-            <p>A guard hook blocks merges and auto-merge unless you recorded an authorization for the base branch and the review and CI the policy requires are in place, and blocks force-pushes without a separate grant. A Stop hook runs <code>deliver-check</code> before the agent finishes. One hooks file serves Codex and Claude Code.</p>
+            <p>A guard hook blocks merges and auto-merge unless you recorded an authorization for the base branch and the review and CI the policy requires are in place, and blocks force-pushes without a separate grant. A Stop hook runs <code>checks deliver</code> before the agent finishes. One hooks file serves Codex and Claude Code.</p>
           </article>
           <article class="feature">
             <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
             <h3>Readiness gates</h3>
-            <p><code>validate --ready</code> confirms approvals, traceability and an operability decision before implementation starts, and flags any path a plan cites that does not exist. <code>validate</code> is the structural check your CI runs.</p>
+            <p><code>state validate --ready</code> confirms approvals, traceability and an operability decision before implementation starts, and flags any path a plan cites that does not exist. <code>state validate</code> is the structural check your CI runs.</p>
           </article>
         </div>
 
@@ -419,7 +419,7 @@
 
         <div class="skills">
           <h3 class="skills-title">Four model-tier agents</h3>
-          <p class="skills-note">The strongest model coordinates and reviews; cheaper tiers take whole planned units. Agents run at depth one and never write shared state. Claude Code loads them with the plugin; Codex projects can generate equivalents with <code>init --codex-agents</code>. Your recorded model choices win.</p>
+          <p class="skills-note">The strongest model coordinates and reviews; cheaper tiers take whole planned units. Agents run at depth one and never write shared state. Claude Code loads them with the plugin; Codex projects can generate equivalents with <code>project init --codex-agents</code>. Your recorded model choices win.</p>
           <ul class="skill-grid agent-grid">
             <li><code>foundry-implementer</code><span>Medium tier. One PR-sized unit from a precise plan, test commit first.</span></li>
             <li><code>foundry-reviewer</code><span>Strongest tier, fresh context. Final reviews and design-review lenses.</span></li>
@@ -481,7 +481,7 @@
             <span class="step-num">1</span>
             <div>
               <h3>Download the release</h3>
-              <p>Get <code>swe-foundry-<span data-release-version>0.8.1</span>.zip</code> from the release page. The GitHub-generated “Source code” archive is not the packaged plugin.</p>
+              <p>Get <code>swe-foundry-<span data-release-version>0.9.0</span>.zip</code> from the release page. The GitHub-generated “Source code” archive is not the packaged plugin.</p>
               <a class="btn btn-dark btn-sm" href="https://github.com/SysCake/swe-foundry-site/releases/latest" data-release-link>Go to the latest release</a>
             </div>
           </li>
@@ -503,7 +503,7 @@
                 <div class="tab-panel" role="tabpanel" id="ipanel-codex" aria-labelledby="itab-codex" hidden>
                   <p>In the Codex desktop app open <strong>Plugins → Add → Upload plugin archive</strong> and select the ZIP. Leave it compressed. To update, use the archive replacement control and check that the displayed version matches the release.</p>
                   <p>Codex skips plugin hooks until you trust them: run <code>/hooks</code> in the Codex CLI, review the two Foundry hooks and trust them.</p>
-                  <p class="hint">Want the four agents as Codex custom agents? Run <code>init --codex-agents</code> in the project. Prefer local marketplaces? Follow the marketplace steps in the installation guide shipped with the plugin.</p>
+                  <p class="hint">Want the four agents as Codex custom agents? Run <code>project init --codex-agents</code> in the project. Prefer local marketplaces? Follow the marketplace steps in the installation guide shipped with the plugin.</p>
                 </div>
                 <div class="tab-panel" role="tabpanel" id="ipanel-other" aria-labelledby="itab-other" hidden>
                   <p>Load the extracted directory with your host’s local-plugin mechanism; <code>plugin.json</code> declares Agent Plugins 1.0.0 and the skills follow Agent Skills. Keep <code>skills/</code>, <code>references/</code>, <code>templates/</code>, <code>schemas/</code>, <code>scripts/</code>, <code>agents/</code> and <code>hooks/</code> together.</p>
@@ -517,7 +517,7 @@
             <div>
               <h3>Check the runtime <span class="optional">optional</span></h3>
               <p>Confirm Python can run the helpers. Nothing in your projects is changed.</p>
-              <div class="code"><pre><code>python3 /path/to/swe-foundry/scripts/foundry.py --help</code></pre><button class="copy" type="button" data-copy>Copy</button></div>
+              <div class="code"><pre><code>sh /path/to/swe-foundry/scripts/foundry --help</code></pre><button class="copy" type="button" data-copy>Copy</button></div>
             </div>
           </li>
           <li class="step">
@@ -539,7 +539,7 @@
         <h2>Give your agent a process worth following.</h2>
         <p>Runs inside the agent you already use. Keeps everything in your repository.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/SysCake/swe-foundry-site/releases/latest" data-release-link>Download SWE Foundry <span class="btn-meta">v<span data-release-version>0.8.1</span></span></a>
+          <a class="btn btn-primary" href="https://github.com/SysCake/swe-foundry-site/releases/latest" data-release-link>Download SWE Foundry <span class="btn-meta">v<span data-release-version>0.9.0</span></span></a>
           <a class="btn btn-ghost" href="#install">Installation steps</a>
         </div>
       </div>
